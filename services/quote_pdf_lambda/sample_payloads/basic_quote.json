@@ -1,0 +1,88 @@
+{
+  "client": {
+    "name": "Cliente Ejemplo",
+    "phone": "",
+    "email": "",
+    "address": ""
+  },
+  "quote": {
+    "date": "2026-05-13",
+    "valid_until": "2026-05-28",
+    "currency_default": "ARS",
+    "notes": ""
+  },
+  "business": {
+    "name": "Stilo Amoblamiento",
+    "slogan": "Trabajando a medida",
+    "city": "Paraná, Entre Ríos",
+    "logo_key": null
+  },
+  "furniture_name": "Escritorio gamer a medida",
+  "furniture_description": "Mueble fabricado a medida según plano aprobado.",
+  "dimensions": [
+    "Largo: 1,70 m",
+    "Profundidad: 0,65 m",
+    "Altura: 0,78 m"
+  ],
+  "project_summary": "Amoblamiento integral a medida para espacio de trabajo.",
+  "technical_description": [
+    "Escritorio fabricado íntegramente en melamina de 18 mm.",
+    "Cantos PVC de 2 mm en superficies vistas.",
+    "Sistema de refuerzo mediante faja posterior y listón frontal.",
+    "Bandeja oculta para organización de cables.",
+    "Pies niveladores.",
+    "Color a elección según muestrario Faplac / Egger."
+  ],
+  "components": [
+    {
+      "code": "TS",
+      "quantity": 1,
+      "description": "Tapa superior 1700 x 650 mm",
+      "notes": ""
+    },
+    {
+      "code": "LAT",
+      "quantity": 2,
+      "description": "Laterales estructurales",
+      "notes": ""
+    },
+    {
+      "code": "BP",
+      "quantity": 1,
+      "description": "Bandeja oculta para cables",
+      "notes": ""
+    }
+  ],
+  "final_price": {
+    "amount": 350000,
+    "currency": "ARS"
+  },
+  "additional_items": [
+    {
+      "description": "Tira led instalada",
+      "amount": 15000,
+      "currency": "ARS"
+    },
+    {
+      "description": "Pies niveladores",
+      "amount": 16200,
+      "currency": "ARS"
+    }
+  ],
+  "payment_terms": [
+    "Contado o transferencia.",
+    "Cheques a coordinar.",
+    "Tarjetas de crédito y débito."
+  ],
+  "commercial_terms": [
+    "Las medidas serán verificadas en obra por el sector técnico.",
+    "Los cambios posteriores a la confirmación pueden modificar costos y plazos.",
+    "La instalación no incluye trabajos de albañilería, electricidad ni sanitarios."
+  ],
+  "delivery_conditions": [
+    "Plazo de entrega sujeto a confirmación al momento de aprobar el presupuesto."
+  ],
+  "installation_conditions": [
+    "La instalación se coordina con el cliente una vez finalizada la fabricación."
+  ]
+}

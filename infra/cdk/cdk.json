@@ -1,0 +1,8 @@
+{
+  "app": "python app.py",
+  "context": {
+    "stage": "dev",
+    "prefix": "melamina-budget-dev",
+    "region": "us-east-1"
+  }
+}

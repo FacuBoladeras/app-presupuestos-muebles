@@ -1,0 +1,36 @@
+{
+  "version": "41.0.0",
+  "files": {
+    "0307fe10ba33291c52b6c5eadff8af8e66864c89bb092cef346e9933aff3bf9b": {
+      "displayName": "GenerateQuotePdfFunction/Code",
+      "source": {
+        "path": "asset.0307fe10ba33291c52b6c5eadff8af8e66864c89bb092cef346e9933aff3bf9b",
+        "packaging": "zip"
+      },
+      "destinations": {
+        "current_account-us-east-1": {
+          "bucketName": "cdk-hnb659fds-assets-${AWS::AccountId}-us-east-1",
+          "objectKey": "0307fe10ba33291c52b6c5eadff8af8e66864c89bb092cef346e9933aff3bf9b.zip",
+          "region": "us-east-1",
+          "assumeRoleArn": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-hnb659fds-file-publishing-role-${AWS::AccountId}-us-east-1"
+        }
+      }
+    },
+    "682258cf0ae6f8377f5f3c8e7e9d45a91ae0c4dafc02a06e69638960725d02b5": {
+      "displayName": "MelaminaBudgetStack-dev Template",
+      "source": {
+        "path": "MelaminaBudgetStack-dev.template.json",
+        "packaging": "file"
+      },
+      "destinations": {
+        "current_account-us-east-1": {
+          "bucketName": "cdk-hnb659fds-assets-${AWS::AccountId}-us-east-1",
+          "objectKey": "682258cf0ae6f8377f5f3c8e7e9d45a91ae0c4dafc02a06e69638960725d02b5.json",
+          "region": "us-east-1",
+          "assumeRoleArn": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-hnb659fds-file-publishing-role-${AWS::AccountId}-us-east-1"
+        }
+      }
+    }
+  },
+  "dockerImages": {}
+}

@@ -1,0 +1,12 @@
+"""Theme tokens for the local Streamlit workspace."""
+
+PAGE_BACKGROUND = "#f3ecdf"
+PAGE_BACKGROUND_ALT = "#efe5d2"
+TEXT_PRIMARY = "#1b1814"
+TEXT_MUTED = "#3f3931"
+SURFACE = "#ece2cf"
+SURFACE_BORDER = "#d8cbb5"
+BRAND_DARK = "#1f1b17"
+BRAND_MID = "#4a433a"
+BRAND_LIGHT = "#f0e6d4"
+CHIP_BG = "#e8dcc6"

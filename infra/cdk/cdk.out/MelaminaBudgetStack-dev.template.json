@@ -1,0 +1,552 @@
+{
+ "Resources": {
+  "QuotesBucket7334E043": {
+   "Type": "AWS::S3::Bucket",
+   "Properties": {
+    "BucketEncryption": {
+     "ServerSideEncryptionConfiguration": [
+      {
+       "ServerSideEncryptionByDefault": {
+        "SSEAlgorithm": "AES256"
+       }
+      }
+     ]
+    },
+    "BucketName": {
+     "Fn::Join": [
+      "",
+      [
+       "melamina-budget-dev-quotes-",
+       {
+        "Ref": "AWS::AccountId"
+       },
+       "-us-east-1"
+      ]
+     ]
+    },
+    "PublicAccessBlockConfiguration": {
+     "BlockPublicAcls": true,
+     "BlockPublicPolicy": true,
+     "IgnorePublicAcls": true,
+     "RestrictPublicBuckets": true
+    },
+    "Tags": [
+     {
+      "Key": "Environment",
+      "Value": "dev"
+     },
+     {
+      "Key": "ManagedBy",
+      "Value": "agent"
+     },
+     {
+      "Key": "Owner",
+      "Value": "human"
+     },
+     {
+      "Key": "Project",
+      "Value": "melamina-budget-app"
+     }
+    ]
+   },
+   "UpdateReplacePolicy": "Retain",
+   "DeletionPolicy": "Retain",
+   "Metadata": {
+    "aws:cdk:path": "MelaminaBudgetStack-dev/QuotesBucket/Resource"
+   }
+  },
+  "QuotesBucketPolicyE00BF8AE": {
+   "Type": "AWS::S3::BucketPolicy",
+   "Properties": {
+    "Bucket": {
+     "Ref": "QuotesBucket7334E043"
+    },
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": "s3:*",
+       "Condition": {
+        "Bool": {
+         "aws:SecureTransport": "false"
+        }
+       },
+       "Effect": "Deny",
+       "Principal": {
+        "AWS": "*"
+       },
+       "Resource": [
+        {
+         "Fn::GetAtt": [
+          "QuotesBucket7334E043",
+          "Arn"
+         ]
+        },
+        {
+         "Fn::Join": [
+          "",
+          [
+           {
+            "Fn::GetAtt": [
+             "QuotesBucket7334E043",
+             "Arn"
+            ]
+           },
+           "/*"
+          ]
+         ]
+        }
+       ]
+      }
+     ],
+     "Version": "2012-10-17"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "MelaminaBudgetStack-dev/QuotesBucket/Policy/Resource"
+   }
+  },
+  "QuotesMetadataTableC57FE735": {
+   "Type": "AWS::DynamoDB::Table",
+   "Properties": {
+    "AttributeDefinitions": [
+     {
+      "AttributeName": "quote_id",
+      "AttributeType": "S"
+     }
+    ],
+    "BillingMode": "PAY_PER_REQUEST",
+    "KeySchema": [
+     {
+      "AttributeName": "quote_id",
+      "KeyType": "HASH"
+     }
+    ],
+    "TableName": "melamina-budget-dev-quotes-metadata",
+    "Tags": [
+     {
+      "Key": "Environment",
+      "Value": "dev"
+     },
+     {
+      "Key": "ManagedBy",
+      "Value": "agent"
+     },
+     {
+      "Key": "Owner",
+      "Value": "human"
+     },
+     {
+      "Key": "Project",
+      "Value": "melamina-budget-app"
+     }
+    ]
+   },
+   "UpdateReplacePolicy": "Retain",
+   "DeletionPolicy": "Retain",
+   "Metadata": {
+    "aws:cdk:path": "MelaminaBudgetStack-dev/QuotesMetadataTable/Resource"
+   }
+  },
+  "GenerateQuotePdfLogGroupCF882B3C": {
+   "Type": "AWS::Logs::LogGroup",
+   "Properties": {
+    "LogGroupName": "/aws/lambda/melamina-budget-dev-generate-quote-pdf",
+    "RetentionInDays": 30,
+    "Tags": [
+     {
+      "Key": "Environment",
+      "Value": "dev"
+     },
+     {
+      "Key": "ManagedBy",
+      "Value": "agent"
+     },
+     {
+      "Key": "Owner",
+      "Value": "human"
+     },
+     {
+      "Key": "Project",
+      "Value": "melamina-budget-app"
+     }
+    ]
+   },
+   "UpdateReplacePolicy": "Retain",
+   "DeletionPolicy": "Retain",
+   "Metadata": {
+    "aws:cdk:path": "MelaminaBudgetStack-dev/GenerateQuotePdfLogGroup/Resource"
+   }
+  },
+  "GenerateQuotePdfRole0939EDDB": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "lambda.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "Tags": [
+     {
+      "Key": "Environment",
+      "Value": "dev"
+     },
+     {
+      "Key": "ManagedBy",
+      "Value": "agent"
+     },
+     {
+      "Key": "Owner",
+      "Value": "human"
+     },
+     {
+      "Key": "Project",
+      "Value": "melamina-budget-app"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "MelaminaBudgetStack-dev/GenerateQuotePdfRole/Resource"
+   }
+  },
+  "GenerateQuotePdfRoleDefaultPolicy4980D173": {
+   "Type": "AWS::IAM::Policy",
+   "Properties": {
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": [
+        "logs:CreateLogStream",
+        "logs:PutLogEvents"
+       ],
+       "Effect": "Allow",
+       "Resource": {
+        "Fn::Join": [
+         "",
+         [
+          {
+           "Fn::GetAtt": [
+            "GenerateQuotePdfLogGroupCF882B3C",
+            "Arn"
+           ]
+          },
+          ":*"
+         ]
+        ]
+       }
+      },
+      {
+       "Action": [
+        "s3:PutObject",
+        "s3:GetObject"
+       ],
+       "Effect": "Allow",
+       "Resource": {
+        "Fn::Join": [
+         "",
+         [
+          {
+           "Fn::GetAtt": [
+            "QuotesBucket7334E043",
+            "Arn"
+           ]
+          },
+          "/*"
+         ]
+        ]
+       }
+      },
+      {
+       "Action": "dynamodb:PutItem",
+       "Effect": "Allow",
+       "Resource": {
+        "Fn::GetAtt": [
+         "QuotesMetadataTableC57FE735",
+         "Arn"
+        ]
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "PolicyName": "GenerateQuotePdfRoleDefaultPolicy4980D173",
+    "Roles": [
+     {
+      "Ref": "GenerateQuotePdfRole0939EDDB"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "MelaminaBudgetStack-dev/GenerateQuotePdfRole/DefaultPolicy/Resource"
+   }
+  },
+  "GenerateQuotePdfFunctionA1E55908": {
+   "Type": "AWS::Lambda::Function",
+   "Properties": {
+    "Code": {
+     "S3Bucket": {
+      "Fn::Sub": "cdk-hnb659fds-assets-${AWS::AccountId}-us-east-1"
+     },
+     "S3Key": "0307fe10ba33291c52b6c5eadff8af8e66864c89bb092cef346e9933aff3bf9b.zip"
+    },
+    "Environment": {
+     "Variables": {
+      "STAGE": "dev",
+      "QUOTES_BUCKET_NAME": {
+       "Ref": "QuotesBucket7334E043"
+      },
+      "QUOTES_TABLE_NAME": {
+       "Ref": "QuotesMetadataTableC57FE735"
+      },
+      "QUOTES_BUCKET_PREFIX": "quotes",
+      "DOWNLOAD_URL_TTL_SECONDS": "900",
+      "LOG_LEVEL": "INFO"
+     }
+    },
+    "FunctionName": "melamina-budget-dev-generate-quote-pdf",
+    "Handler": "services.quote_pdf_lambda.handler.lambda_handler",
+    "MemorySize": 1024,
+    "Role": {
+     "Fn::GetAtt": [
+      "GenerateQuotePdfRole0939EDDB",
+      "Arn"
+     ]
+    },
+    "Runtime": "python3.12",
+    "Tags": [
+     {
+      "Key": "Environment",
+      "Value": "dev"
+     },
+     {
+      "Key": "ManagedBy",
+      "Value": "agent"
+     },
+     {
+      "Key": "Owner",
+      "Value": "human"
+     },
+     {
+      "Key": "Project",
+      "Value": "melamina-budget-app"
+     }
+    ],
+    "Timeout": 30
+   },
+   "DependsOn": [
+    "GenerateQuotePdfLogGroupCF882B3C",
+    "GenerateQuotePdfRoleDefaultPolicy4980D173",
+    "GenerateQuotePdfRole0939EDDB"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "MelaminaBudgetStack-dev/GenerateQuotePdfFunction/Resource",
+    "aws:asset:path": "asset.0307fe10ba33291c52b6c5eadff8af8e66864c89bb092cef346e9933aff3bf9b",
+    "aws:asset:is-bundled": false,
+    "aws:asset:property": "Code"
+   }
+  },
+  "QuotesHttpApi7D35C9C9": {
+   "Type": "AWS::ApiGatewayV2::Api",
+   "Properties": {
+    "CorsConfiguration": {
+     "AllowHeaders": [
+      "content-type",
+      "authorization",
+      "x-api-key"
+     ],
+     "AllowMethods": [
+      "POST",
+      "OPTIONS"
+     ],
+     "AllowOrigins": [
+      "*"
+     ],
+     "MaxAge": 3600
+    },
+    "Name": "melamina-budget-dev-quotes-api",
+    "ProtocolType": "HTTP",
+    "Tags": {
+     "Environment": "dev",
+     "ManagedBy": "agent",
+     "Owner": "human",
+     "Project": "melamina-budget-app"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "MelaminaBudgetStack-dev/QuotesHttpApi/Resource"
+   }
+  },
+  "QuotesHttpApiDefaultStageD1F94EA4": {
+   "Type": "AWS::ApiGatewayV2::Stage",
+   "Properties": {
+    "ApiId": {
+     "Ref": "QuotesHttpApi7D35C9C9"
+    },
+    "AutoDeploy": true,
+    "StageName": "$default",
+    "Tags": {
+     "Environment": "dev",
+     "ManagedBy": "agent",
+     "Owner": "human",
+     "Project": "melamina-budget-app"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "MelaminaBudgetStack-dev/QuotesHttpApi/DefaultStage/Resource"
+   }
+  },
+  "QuotesHttpApiPOSTquotesGenerateQuotePdfIntegration3084DFFF": {
+   "Type": "AWS::ApiGatewayV2::Integration",
+   "Properties": {
+    "ApiId": {
+     "Ref": "QuotesHttpApi7D35C9C9"
+    },
+    "IntegrationType": "AWS_PROXY",
+    "IntegrationUri": {
+     "Fn::GetAtt": [
+      "GenerateQuotePdfFunctionA1E55908",
+      "Arn"
+     ]
+    },
+    "PayloadFormatVersion": "2.0"
+   },
+   "Metadata": {
+    "aws:cdk:path": "MelaminaBudgetStack-dev/QuotesHttpApi/POST--quotes/GenerateQuotePdfIntegration/Resource"
+   }
+  },
+  "QuotesHttpApiPOSTquotesGenerateQuotePdfIntegrationPermissionCBE524EA": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "GenerateQuotePdfFunctionA1E55908",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:",
+       {
+        "Ref": "AWS::Partition"
+       },
+       ":execute-api:us-east-1:",
+       {
+        "Ref": "AWS::AccountId"
+       },
+       ":",
+       {
+        "Ref": "QuotesHttpApi7D35C9C9"
+       },
+       "/*/*/quotes"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "MelaminaBudgetStack-dev/QuotesHttpApi/POST--quotes/GenerateQuotePdfIntegration-Permission"
+   }
+  },
+  "QuotesHttpApiPOSTquotes9B58CCCF": {
+   "Type": "AWS::ApiGatewayV2::Route",
+   "Properties": {
+    "ApiId": {
+     "Ref": "QuotesHttpApi7D35C9C9"
+    },
+    "AuthorizationType": "NONE",
+    "RouteKey": "POST /quotes",
+    "Target": {
+     "Fn::Join": [
+      "",
+      [
+       "integrations/",
+       {
+        "Ref": "QuotesHttpApiPOSTquotesGenerateQuotePdfIntegration3084DFFF"
+       }
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "MelaminaBudgetStack-dev/QuotesHttpApi/POST--quotes/Resource"
+   }
+  },
+  "CDKMetadata": {
+   "Type": "AWS::CDK::Metadata",
+   "Properties": {
+    "Analytics": "v2:deflate64:H4sIAAAAAAAA/12NzWrDMBCEnyV3ZZvYpxyTQn+gUOP0Htayqqq2JeNd1Rihdy+yElJ6mm92Z3cK2B8OsNvgTFvZdtveNBDOjLITONMlUAnh5GWnWDx+2itlqVxv5HIfX302JyQVRbtYHFzbQPjAplcpu0IUvdME4c3p58n5MS1uHIXBAULtcn7Ve1WmKHocmhYhPHkr2Tibdn+5UtNgiIyzUVB5QSLFBMckAkejkdWMy08B4YV5PI4mHSVJ9syo1/IMaVQ7z5leLSs94a3on11zMYpakfOTVGKtTH+M1Snw7nn0HEW18JezDyXsC9htvsmY7eQtm0FBnfUXJckPqZsBAAA="
+   },
+   "Metadata": {
+    "aws:cdk:path": "MelaminaBudgetStack-dev/CDKMetadata/Default"
+   }
+  }
+ },
+ "Outputs": {
+  "ApiBaseUrl": {
+   "Value": {
+    "Fn::GetAtt": [
+     "QuotesHttpApi7D35C9C9",
+     "ApiEndpoint"
+    ]
+   }
+  },
+  "QuotesBucketName": {
+   "Value": {
+    "Ref": "QuotesBucket7334E043"
+   }
+  },
+  "QuotesMetadataTableName": {
+   "Value": {
+    "Ref": "QuotesMetadataTableC57FE735"
+   }
+  },
+  "GenerateQuotePdfFunctionName": {
+   "Value": {
+    "Ref": "GenerateQuotePdfFunctionA1E55908"
+   }
+  }
+ },
+ "Parameters": {
+  "BootstrapVersion": {
+   "Type": "AWS::SSM::Parameter::Value<String>",
+   "Default": "/cdk-bootstrap/hnb659fds/version",
+   "Description": "Version of the CDK Bootstrap resources in this environment, automatically retrieved from SSM Parameter Store. [cdk:skip]"
+  }
+ },
+ "Rules": {
+  "CheckBootstrapVersion": {
+   "Assertions": [
+    {
+     "Assert": {
+      "Fn::Not": [
+       {
+        "Fn::Contains": [
+         [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+         ],
+         {
+          "Ref": "BootstrapVersion"
+         }
+        ]
+       }
+      ]
+     },
+     "AssertDescription": "CDK bootstrap stack version 6 required. Please run 'cdk bootstrap' with a recent version of the CDK CLI."
+    }
+   ]
+  }
+ }
+}

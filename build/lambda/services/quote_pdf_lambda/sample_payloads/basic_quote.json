@@ -1,0 +1,77 @@
+{
+  "client": {
+    "name": "Cliente Ejemplo",
+    "phone": "",
+    "email": "",
+    "address": ""
+  },
+  "quote": {
+    "date": "2026-05-13",
+    "valid_until": "2026-05-28",
+    "currency_default": "ARS",
+    "notes": ""
+  },
+  "business": {
+    "name": "Stilo Amoblamiento",
+    "slogan": "Trabajando a medida",
+    "city": "Paraná, Entre Ríos",
+    "logo_key": null
+  },
+  "project_summary": "Amoblamiento integral de cocina a medida.",
+  "technical_description": [
+    "Amoblamiento a medida en melamina de 18 mm.",
+    "Interiores en melamina blanca.",
+    "Cantos PVC reforzados.",
+    "Herrajes y manijones según línea seleccionada."
+  ],
+  "sections": [
+    {
+      "title": "Sector cocción",
+      "description": "Amoblamiento bajo mesada para horno y anafe.",
+      "items": [
+        {
+          "code": "B50",
+          "quantity": 1,
+          "description": "Bajo mesada de 0,50 m con una puerta de abrir y estante interior.",
+          "unit_price": 120000,
+          "currency": "ARS",
+          "notes": ""
+        },
+        {
+          "code": "DESC",
+          "quantity": 1,
+          "description": "Detalle descriptivo sin precio individual para preservar claridad comercial.",
+          "unit_price": null,
+          "currency": null,
+          "notes": ""
+        }
+      ],
+      "subtotal_label": "Amoblamiento sector cocción",
+      "subtotal_amount": 2545500,
+      "currency": "ARS"
+    }
+  ],
+  "additional_items": [
+    {
+      "description": "Cubiertero 90 cm",
+      "amount": 55000,
+      "currency": "ARS"
+    }
+  ],
+  "payment_terms": [
+    "Contado o transferencia.",
+    "Cheques a coordinar.",
+    "Tarjetas de crédito y débito."
+  ],
+  "commercial_terms": [
+    "Las medidas serán verificadas en obra por el sector técnico.",
+    "Los cambios posteriores a la confirmación pueden modificar costos y plazos.",
+    "La instalación no incluye trabajos de albañilería, electricidad ni sanitarios."
+  ],
+  "delivery_conditions": [
+    "Plazo de entrega sujeto a confirmación al momento de aprobar el presupuesto."
+  ],
+  "installation_conditions": [
+    "La instalación se coordina con el cliente una vez finalizada la fabricación."
+  ]
+}

@@ -1,0 +1,199 @@
+{
+  "version": "41.0.0",
+  "artifacts": {
+    "MelaminaBudgetStack-dev.assets": {
+      "type": "cdk:asset-manifest",
+      "properties": {
+        "file": "MelaminaBudgetStack-dev.assets.json",
+        "requiresBootstrapStackVersion": 6,
+        "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version"
+      }
+    },
+    "MelaminaBudgetStack-dev": {
+      "type": "aws:cloudformation:stack",
+      "environment": "aws://unknown-account/us-east-1",
+      "properties": {
+        "templateFile": "MelaminaBudgetStack-dev.template.json",
+        "terminationProtection": false,
+        "tags": {
+          "Environment": "dev",
+          "ManagedBy": "agent",
+          "Owner": "human",
+          "Project": "melamina-budget-app"
+        },
+        "validateOnSynth": false,
+        "assumeRoleArn": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-hnb659fds-deploy-role-${AWS::AccountId}-us-east-1",
+        "cloudFormationExecutionRoleArn": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-hnb659fds-cfn-exec-role-${AWS::AccountId}-us-east-1",
+        "stackTemplateAssetObjectUrl": "s3://cdk-hnb659fds-assets-${AWS::AccountId}-us-east-1/682258cf0ae6f8377f5f3c8e7e9d45a91ae0c4dafc02a06e69638960725d02b5.json",
+        "requiresBootstrapStackVersion": 6,
+        "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version",
+        "additionalDependencies": [
+          "MelaminaBudgetStack-dev.assets"
+        ],
+        "lookupRole": {
+          "arn": "arn:${AWS::Partition}:iam::${AWS::AccountId}:role/cdk-hnb659fds-lookup-role-${AWS::AccountId}-us-east-1",
+          "requiresBootstrapStackVersion": 8,
+          "bootstrapStackVersionSsmParameter": "/cdk-bootstrap/hnb659fds/version"
+        }
+      },
+      "dependencies": [
+        "MelaminaBudgetStack-dev.assets"
+      ],
+      "metadata": {
+        "/MelaminaBudgetStack-dev": [
+          {
+            "type": "aws:cdk:stack-tags",
+            "data": [
+              {
+                "Key": "Environment",
+                "Value": "dev"
+              },
+              {
+                "Key": "ManagedBy",
+                "Value": "agent"
+              },
+              {
+                "Key": "Owner",
+                "Value": "human"
+              },
+              {
+                "Key": "Project",
+                "Value": "melamina-budget-app"
+              }
+            ]
+          }
+        ],
+        "/MelaminaBudgetStack-dev/QuotesBucket/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "QuotesBucket7334E043"
+          }
+        ],
+        "/MelaminaBudgetStack-dev/QuotesBucket/Policy/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "QuotesBucketPolicyE00BF8AE"
+          }
+        ],
+        "/MelaminaBudgetStack-dev/QuotesMetadataTable": [
+          {
+            "type": "aws:cdk:hasPhysicalName",
+            "data": {
+              "Ref": "QuotesMetadataTableC57FE735"
+            }
+          }
+        ],
+        "/MelaminaBudgetStack-dev/QuotesMetadataTable/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "QuotesMetadataTableC57FE735"
+          }
+        ],
+        "/MelaminaBudgetStack-dev/GenerateQuotePdfLogGroup/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "GenerateQuotePdfLogGroupCF882B3C"
+          }
+        ],
+        "/MelaminaBudgetStack-dev/GenerateQuotePdfRole/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "GenerateQuotePdfRole0939EDDB"
+          }
+        ],
+        "/MelaminaBudgetStack-dev/GenerateQuotePdfRole/DefaultPolicy/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "GenerateQuotePdfRoleDefaultPolicy4980D173"
+          }
+        ],
+        "/MelaminaBudgetStack-dev/GenerateQuotePdfFunction/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "GenerateQuotePdfFunctionA1E55908"
+          }
+        ],
+        "/MelaminaBudgetStack-dev/QuotesHttpApi/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "QuotesHttpApi7D35C9C9"
+          }
+        ],
+        "/MelaminaBudgetStack-dev/QuotesHttpApi/DefaultStage/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "QuotesHttpApiDefaultStageD1F94EA4"
+          }
+        ],
+        "/MelaminaBudgetStack-dev/QuotesHttpApi/POST--quotes/GenerateQuotePdfIntegration/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "QuotesHttpApiPOSTquotesGenerateQuotePdfIntegration3084DFFF"
+          }
+        ],
+        "/MelaminaBudgetStack-dev/QuotesHttpApi/POST--quotes/GenerateQuotePdfIntegration-Permission": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "QuotesHttpApiPOSTquotesGenerateQuotePdfIntegrationPermissionCBE524EA"
+          }
+        ],
+        "/MelaminaBudgetStack-dev/QuotesHttpApi/POST--quotes/Resource": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "QuotesHttpApiPOSTquotes9B58CCCF"
+          }
+        ],
+        "/MelaminaBudgetStack-dev/ApiBaseUrl": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "ApiBaseUrl"
+          }
+        ],
+        "/MelaminaBudgetStack-dev/QuotesBucketName": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "QuotesBucketName"
+          }
+        ],
+        "/MelaminaBudgetStack-dev/QuotesMetadataTableName": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "QuotesMetadataTableName"
+          }
+        ],
+        "/MelaminaBudgetStack-dev/GenerateQuotePdfFunctionName": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "GenerateQuotePdfFunctionName"
+          }
+        ],
+        "/MelaminaBudgetStack-dev/CDKMetadata/Default": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CDKMetadata"
+          }
+        ],
+        "/MelaminaBudgetStack-dev/BootstrapVersion": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "BootstrapVersion"
+          }
+        ],
+        "/MelaminaBudgetStack-dev/CheckBootstrapVersion": [
+          {
+            "type": "aws:cdk:logicalId",
+            "data": "CheckBootstrapVersion"
+          }
+        ]
+      },
+      "displayName": "MelaminaBudgetStack-dev"
+    },
+    "Tree": {
+      "type": "cdk:tree",
+      "properties": {
+        "file": "tree.json"
+      }
+    }
+  },
+  "minimumCliVersion": "2.1005.0"
+}
